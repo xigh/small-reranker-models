@@ -1,0 +1,30 @@
+== syntec-qwen : python3 memoire-synthese.py memoire.csv 09:49:41 10:11:36
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1148	8000	gemma-4-e2b	3012	nan	6819	252/0
+14976	8001	qwen3-embedding-0.6b	1242	1242	820	201/51
+12768	8002	qwen3-reranker-0.6b	1244	1250	852	10/242
+pack (somme des herbert) : repos médiane 5495 Mo, pic 5504 Mo, sur 252 instants
+== syntec-gemma+bge : python3 memoire-synthese.py memoire.csv 10:11:45 10:22:36
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1148	8000	gemma-4-e2b	3012	nan	6819	125/0
+1492	8001	embeddinggemma-2	283	283	555	117/8
+4476	8002	bge-reranker-v2-m3	522	527	1747	3/122
+pack (somme des herbert) : repos médiane 3816 Mo, pic 3822 Mo, sur 125 instants
+== bsard-qwen : python3 memoire-synthese.py memoire.csv 10:22:44 11:36:53
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1148	8000	gemma-4-e2b	3012	nan	6819	854/0
+18236	8001	qwen3-embedding-0.6b	1250	1250	836	397/457
+16568	8002	qwen3-reranker-0.6b	1242	1252	869	243/611
+pack (somme des herbert) : repos médiane 5496 Mo, pic 5515 Mo, sur 854 instants
+== bsard-gemma+bge : python3 memoire-synthese.py memoire.csv 11:37:01 12:13:14
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1148	8000	gemma-4-e2b	3012	nan	6819	418/0
+3260	8001	embeddinggemma-2	293	293	609	142/276
+12212	8002	bge-reranker-v2-m3	522	531	1778	89/329
+pack (somme des herbert) : repos médiane 3818 Mo, pic 3837 Mo, sur 418 instants
+== repos-pack-qwen : python3 memoire-synthese.py memoire.csv 12:14:00 12:14:54
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1148	8000	gemma-4-e2b	3012	nan	6819	11/0
+4588	8001	qwen3-embedding-0.6b	1240	nan	742	11/0
+5496	8002	qwen3-reranker-0.6b	1242	nan	747	11/0
+pack (somme des herbert) : repos médiane 5494 Mo, pic 5494 Mo, sur 11 instants

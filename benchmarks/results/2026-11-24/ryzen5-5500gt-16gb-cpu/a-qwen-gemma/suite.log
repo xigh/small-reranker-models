@@ -1,0 +1,12 @@
+﻿2026-11-24 09:35:28 SUITE DEBUT plan=syntec:qwen3-embedding-0.6b:qwen3-reranker-0.6b:qwen:qwen+qwen
+2026-11-24 09:35:42 syntec qwen+qwen prÃªt en 10 s
+2026-11-24 09:47:55 syntec qwen+qwen fin (code 0)
+2026-11-24 09:47:55 SUITE FIN
+2026-11-24 09:47:59 SUITE DEBUT plan=syntec:embeddinggemma-2:bge-reranker-v2-m3:gemma:gemma+bge,bsard:qwen3-embedding-0.6b:qwen3-reranker-0.6b:qwen:qwen+qwen,bsard:embeddinggemma-2:bge-reranker-v2-m3:gemma:gemma+bge
+2026-11-24 09:48:12 syntec gemma+bge prÃªt en 10 s
+2026-11-24 09:54:28 syntec gemma+bge fin (code 0)
+2026-11-24 09:54:36 bsard qwen+qwen prÃªt en 5 s
+2026-11-24 10:35:44 bsard qwen+qwen fin (code 0)
+2026-11-24 10:35:52 bsard gemma+bge prÃªt en 5 s
+2026-11-24 10:57:08 bsard gemma+bge fin (code 0)
+2026-11-24 10:57:08 SUITE FIN

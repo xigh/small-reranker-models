@@ -1,0 +1,5 @@
+gemma+bge : embedding embeddinggemma-2, reranker bge-reranker-v2-m3, candidats 24
+index : 127 documents, 3656 extraits, 127 extraits, 3656 vectorisés en 462.5 s, notes []
+gemma+bge	bm25	R@1 23 %	R@3 40 %	R@6 49 %	MRR 0.338	171 ms/question	(222 questions)
+gemma+bge	dense	R@1 31 %	R@3 45 %	R@6 56 %	MRR 0.414	313 ms/question	(222 questions)
+gemma+bge	rerank	R@1 39 %	R@3 55 %	R@6 66 %	MRR 0.495	7212 ms/question	(222 questions)

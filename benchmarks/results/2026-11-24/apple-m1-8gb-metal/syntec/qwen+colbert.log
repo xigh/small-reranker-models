@@ -1,0 +1,5 @@
+qwen+colbert : embedding qwen3-embedding-0.6b, reranker lfm2.5-colbert-350m, candidats 24
+index : 90 documents, 137 extraits, 0 extraits, 0 vectorisés en 0.0 s, notes []
+qwen+colbert	bm25	R@1 57 %	R@3 72 %	R@6 82 %	MRR 0.664	12 ms/question	(100 questions)
+qwen+colbert	dense	R@1 64 %	R@3 80 %	R@6 90 %	MRR 0.741	108 ms/question	(100 questions)
+qwen+colbert	rerank	R@1 72 %	R@3 84 %	R@6 93 %	MRR 0.797	2004 ms/question	(100 questions)

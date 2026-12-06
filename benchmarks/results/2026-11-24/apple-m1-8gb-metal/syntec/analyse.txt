@@ -1,0 +1,23 @@
+couple	mode	R@1	R@3	R@6	R@10	MRR@30	ms/question
+qwen+qwen	bm25	57 %	72 %	82 %	85 %	0.664	13
+qwen+qwen	dense	64 %	80 %	90 %	96 %	0.741	115
+qwen+qwen	rerank	66 %	87 %	95 %	96 %	0.781	4629
+qwen+colbert	bm25	57 %	72 %	82 %	85 %	0.664	12
+qwen+colbert	dense	64 %	80 %	90 %	96 %	0.741	108
+qwen+colbert	rerank	72 %	84 %	93 %	97 %	0.797	2004
+lfm+colbert	bm25	57 %	72 %	82 %	85 %	0.664	14
+lfm+colbert	dense	64 %	83 %	88 %	93 %	0.740	85
+lfm+colbert	rerank	71 %	84 %	94 %	97 %	0.792	2049
+lfm+qwen	bm25	57 %	72 %	82 %	85 %	0.664	14
+lfm+qwen	dense	64 %	83 %	88 %	93 %	0.740	92
+lfm+qwen	rerank	66 %	88 %	96 %	96 %	0.783	4757
+gemma+bge	bm25	57 %	72 %	82 %	85 %	0.664	8
+gemma+bge	dense	65 %	80 %	88 %	93 %	0.747	62
+gemma+bge	rerank	76 %	89 %	99 %	100 %	0.843	2048
+
+notes du reranker (10 premiers) : AUC brute, AUC écart au premier, écart médian 1er-2e, médiane bon / autres
+qwen+qwen	qwen3-reranker-0.6b	AUC 0.767	AUC écart 0.816	écart 1-2 1.58	bon 4.83 / autres 0.21
+qwen+colbert	lfm2.5-colbert-350m	AUC 0.623	AUC écart 0.836	écart 1-2 0.11	bon 27.73 / autres 27.44
+lfm+colbert	lfm2.5-colbert-350m	AUC 0.621	AUC écart 0.838	écart 1-2 0.11	bon 27.73 / autres 27.43
+lfm+qwen	qwen3-reranker-0.6b	AUC 0.768	AUC écart 0.817	écart 1-2 1.58	bon 4.83 / autres 0.19
+gemma+bge	bge-reranker-v2-m3	AUC 0.794	AUC écart 0.831	écart 1-2 1.78	bon -0.56 / autres -4.14

@@ -1,0 +1,5 @@
+== ryzen5-5500gt : python3 temps-serveur.py ryzen5-5500gt/logs-service/engine-reranker.log
+qwen3-reranker-0.6b	100 appels	médiane 6.80 s (q1 6.52, q3 7.12)	tokens médians 7996	1145 tokens/s
+bge-reranker-v2-m3	100 appels	médiane 3.60 s (q1 3.34, q3 3.82)	tokens médians 5632	1566 tokens/s
+qwen3-reranker-0.6b	222 appels	médiane 7.66 s (q1 7.01, q3 8.39)	tokens médians 8781	1142 tokens/s
+bge-reranker-v2-m3	222 appels	médiane 4.24 s (q1 3.71, q3 4.60)	tokens médians 6494	1526 tokens/s

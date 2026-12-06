@@ -1,0 +1,46 @@
++ D=~/bench
++ B=~/bench/herbert-jit-llama-serve
++ exec
++ flock 9
+12:58:38 verrou pris
+++ date +%T
++ echo '12:58:38 verrou pris'
++ cd ~/bench/src/rag-banc
++ ~/.cargo/bin/cargo build --release
++ tail -3
+   Compiling pacman-harness v0.1.0 (~/bench/src/mAIstrow)
+   Compiling rag-banc v0.1.0 (~/bench/src/rag-banc)
+    Finished `release` profile [optimized] target(s) in 1m 57s
++ p1=2381322
++ ~/bench/herbert-jit-llama-serve ~/models/LFM2.5-Embedding-350M --host 127.0.0.1 --port 18311 --ctx 2048 --alias lfm2.5-embedding-350m --q4
++ p2=2381323
++ ~/bench/herbert-jit-llama-serve ~/models/LFM2.5-ColBERT-350M --host 127.0.0.1 --port 18312 --ctx 2048 --alias lfm2.5-colbert-350m --q4
++ curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"input":["essai"]}' http://127.0.0.1:18311/v1/embeddings
++ grep -q 200
++ sleep 2
++ curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"input":["essai"]}' http://127.0.0.1:18311/v1/embeddings
++ grep -q 200
++ sleep 2
++ curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"input":["essai"]}' http://127.0.0.1:18311/v1/embeddings
++ grep -q 200
++ curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"query":"q","documents":["a","b"]}' http://127.0.0.1:18312/v1/rerank
++ grep -q 200
++ cd ~/bench/local
++ rm -rf ws resultats-local.jsonl
++ RAG_EMBED_URL=http://127.0.0.1:18311
++ RAG_EMBED_MODEL=lfm2.5-embedding-350m
++ RAG_QUERY_PREFIX='query: '
++ RAG_DOC_PREFIX='document: '
++ RAG_RERANK_URL=http://127.0.0.1:18312
++ RAG_RERANK_MODEL=lfm2.5-colbert-350m
++ ~/bench/src/rag-banc/target/release/rag-banc - ws syntec-corpus.json syntec-questions.json lfm+colbert-local resultats-local.jsonl
+lfm+colbert-local : embedding lfm2.5-embedding-350m, reranker lfm2.5-colbert-350m, candidats 24
+index : 90 documents, 137 extraits, 90 extraits, 137 vectorisés en 11.3 s, notes []
+lfm+colbert-local	bm25	R@1 57 %	R@3 72 %	R@6 82 %	MRR 0.664	3 ms/question	(100 questions)
+lfm+colbert-local	dense	R@1 65 %	R@3 83 %	R@6 87 %	MRR 0.749	17 ms/question	(100 questions)
+lfm+colbert-local	rerank	R@1 69 %	R@3 83 %	R@6 94 %	MRR 0.776	2332 ms/question	(100 questions)
++ kill 2381322 2381323
++ wait 2381322 2381323
+++ date +%T
+13:04:46 LOCAL FIN
++ echo '13:04:46 LOCAL FIN'

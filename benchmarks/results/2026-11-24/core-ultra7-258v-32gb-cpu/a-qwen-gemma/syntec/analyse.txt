@@ -1,0 +1,11 @@
+couple	mode	R@1	R@3	R@6	R@10	MRR@30	ms/question
+qwen+qwen	bm25	57 %	72 %	82 %	85 %	0.664	7
+qwen+qwen	dense	66 %	82 %	90 %	95 %	0.759	132
+qwen+qwen	rerank	66 %	84 %	95 %	97 %	0.775	12490
+gemma+bge	bm25	57 %	72 %	82 %	85 %	0.664	8
+gemma+bge	dense	64 %	82 %	89 %	93 %	0.744	82
+gemma+bge	rerank	76 %	90 %	99 %	100 %	0.844	6235
+
+notes du reranker (10 premiers) : AUC brute, AUC écart au premier, écart médian 1er-2e, médiane bon / autres
+qwen+qwen	qwen3-reranker-0.6b	AUC 0.758	AUC écart 0.808	écart 1-2 1.32	bon 4.67 / autres 0.65
+gemma+bge	bge-reranker-v2-m3	AUC 0.793	AUC écart 0.830	écart 1-2 1.74	bon -0.73 / autres -4.20

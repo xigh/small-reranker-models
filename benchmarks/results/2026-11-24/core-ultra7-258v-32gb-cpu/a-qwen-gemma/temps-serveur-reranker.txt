@@ -1,0 +1,5 @@
+== core-ultra7-258v : python3 temps-serveur.py core-ultra7-258v/logs-service/engine-reranker.log
+qwen3-reranker-0.6b	100 appels	médiane 12.39 s (q1 11.92, q3 12.87)	tokens médians 7996	641 tokens/s
+bge-reranker-v2-m3	100 appels	médiane 6.19 s (q1 5.87, q3 6.50)	tokens médians 5632	909 tokens/s
+qwen3-reranker-0.6b	222 appels	médiane 13.57 s (q1 12.15, q3 14.86)	tokens médians 8781	647 tokens/s
+bge-reranker-v2-m3	222 appels	médiane 7.04 s (q1 5.99, q3 7.59)	tokens médians 6494	924 tokens/s

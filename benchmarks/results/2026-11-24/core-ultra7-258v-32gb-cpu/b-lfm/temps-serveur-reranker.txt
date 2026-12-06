@@ -1,0 +1,6 @@
+lfm2.5-colbert-350m	100 appels	médiane 5.70 s (q1 5.24, q3 6.03)	tokens médians 5712	1015 tokens/s
+lfm2.5-colbert-350m	100 appels	médiane 4.82 s (q1 4.59, q3 5.31)	tokens médians 5910	1183 tokens/s
+qwen3-reranker-0.6b	100 appels	médiane 12.53 s (q1 11.45, q3 13.72)	tokens médians 8118	645 tokens/s
+lfm2.5-colbert-350m	222 appels	médiane 5.34 s (q1 4.65, q3 6.01)	tokens médians 6208	1150 tokens/s
+lfm2.5-colbert-350m	222 appels	médiane 5.80 s (q1 5.30, q3 6.25)	tokens médians 6589	1142 tokens/s
+qwen3-reranker-0.6b	222 appels	médiane 14.52 s (q1 13.36, q3 15.54)	tokens médians 9203	635 tokens/s

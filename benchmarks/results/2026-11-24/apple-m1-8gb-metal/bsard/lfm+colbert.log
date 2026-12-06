@@ -1,0 +1,5 @@
+lfm+colbert : embedding lfm2.5-embedding-350m, reranker lfm2.5-colbert-350m, candidats 24
+index : 127 documents, 3656 extraits, 127 extraits, 3656 vectorisés en 311.6 s, notes []
+lfm+colbert	bm25	R@1 23 %	R@3 40 %	R@6 49 %	MRR 0.338	115 ms/question	(222 questions)
+lfm+colbert	dense	R@1 32 %	R@3 50 %	R@6 60 %	MRR 0.437	167 ms/question	(222 questions)
+lfm+colbert	rerank	R@1 31 %	R@3 50 %	R@6 63 %	MRR 0.437	2521 ms/question	(222 questions)

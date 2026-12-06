@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1c1a;--muted:#6b6862;--line:#e3e0d9;--card:#fff;--acc:#b86b00;--acc-bg:#fff3e0;--ok:#2f7d32;--ok-bg:#e8f4e9;--chip:#f1eee8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f11;--fg:#ecebe6;--muted:#a3a09a;--line:#2c2c31;--card:#17171a;--acc:#f5b342;--acc-bg:#2a2112;--ok:#7fc98a;--ok-bg:#132617;--chip:#202024}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 6px}
+.links{margin:0 0 18px;font-size:14px}
+.links a{color:var(--acc)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--muted);font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--acc-bg);border-color:var(--acc);color:var(--acc);font-weight:600}
+label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+input[type=search]{flex:1;min-width:180px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font-size:14px}
+select{padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.count{color:var(--muted);font-size:13px;margin:4px 2px 8px}
+.wrap{overflow:auto;max-height:80vh;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);user-select:none;font-weight:600;color:var(--muted);z-index:1}
+th button{all:unset;cursor:pointer}
+th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+th[aria-sort] button::after{content:" \2195";opacity:.35}
+th[aria-sort=ascending] button::after{content:" \25B2";opacity:1}
+th[aria-sort=descending] button::after{content:" \25BC";opacity:1}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.w{white-space:normal;min-width:160px;max-width:260px;font-size:12.5px}
+td a{color:var(--fg);text-decoration:none;font-weight:500}
+td a:hover{color:var(--acc);text-decoration:underline}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:4px}
+.tag.h{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.tag.m{background:var(--acc-bg);color:var(--acc);border-color:transparent}
+.tag.o{color:var(--ok);border-color:var(--ok)}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+details{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+details p,details li{color:var(--muted);font-size:14px}
+summary{cursor:pointer;font-weight:600}
+@media (max-width:640px){h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<h1>__TITLE__ on Hugging Face</h1>
+<p class="sub">__SUB__ · survey of __DATE__ · __N__ models · Herbert column checked on __CHECKED__</p>
+<p class="links">Companion to <a href="https://github.com/xigh/herbert-jit-q4">Herbert</a>, the inference engine of Philippe Anel, and to the article series “RAG sur petites machines” on <a href="https://philippe-anel.fr">philippe-anel.fr</a>. Click a column header to sort.</p>
+<div class="stats" id="stats"></div>
+<div class="ctl">
+  <div class="chips" id="kinds"></div>
+  <input type="search" id="q" placeholder="Search (name, publisher, architecture, license)">
+  <label><input type="checkbox" id="pub" checked> Main publishers only</label>
+  <label><input type="checkbox" id="noq" checked> Without quantized versions</label>
+  <label id="stdl"><input type="checkbox" id="std" checked> Base, instruct and reasoning only</label>
+  <label><input type="checkbox" id="her"> Recognized by Herbert</label>
+  <label><input type="checkbox" id="mes"> Measured in our benchmarks</label>
+  <label><input type="checkbox" id="moe"> Mixture of experts or effective size only</label>
+  <label><input type="checkbox" id="opn"> Open source only</label>
+  <label>Effective or active size (total when unknown) <select id="size"><option value="0">any</option>__SIZES__</select></label>
+</div>
+<div class="count" id="count" role="status" aria-live="polite"></div>
+<div class="wrap"><table>
+<thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+<details>
+<summary>Columns, method and limits</summary>
+<ul>
+<li><b>Which models</b>: __RULE__. The total counts, not the effective or active size: a mixture of experts above 5.0B in total is left out whatever its active size. A model of unknown total isn't listed.__EXCEPTION__</li>
+<li><b>Total</b>: parameters stored in the repository, from its safetensors metadata (vision tower and embedding tables included). A repository without safetensors (GGUF only) isn't listed. “4B margin” marks a model announced as 4B whose total is between 4.0B and 5.0B.</li>
+<li><b>Effective / active</b>: the parameters used to compute one token. For a dense model, the total. For a mixture of experts (MoE), the active parameters. For Gemma E2B and E4B, the effective parameters, without the per-layer embedding tables. “unknown” when no source gives it: the value is never estimated.</li>
+<li><b>Source of the active size</b>: <code>config.json</code> (no experts: dense), the model card (values checked by hand), the model name (A800M, E2B), the base model, or unknown. The survey data carries the expert counts of <code>config.json</code> but not the layer sizes, so an active size is never computed from it.</li>
+<li><b>Architecture</b>: <code>model_type</code> of <code>config.json</code>. “from base model” or “from derived repos” when the repository itself has no config in the survey data.</li>
+<li><b>Herbert</b>: “recognized” when the public Herbert code loads this <code>model_type</code> (checked on __CHECKED__ in herbert-jit-q4, branch <code>multi-modeles</code> at <code>86410a8</code>; <code>main</code> is still 0.1.0, <code>64024f2</code>), with its restriction in brackets (x86-64 only, for example), “text part only” for an image model whose vision tower isn't read, “measured” when we ran the model in our own benchmarks (with Herbert or another engine). Recognized means the loader accepts the architecture, not that this model was validated.</li>
+<li><b>Open source</b>: license declared on Hugging Face among the OSI approved licenses, public domain and open licenses without use restrictions (CC BY, CC BY-SA, OpenMDW, CDLA permissive, ODC-BY). NC, ND, RAIL, OpenRAIL, Llama, Gemma, LFM and missing licenses are excluded. Not a legal reading.</li>
+<li>Source: the public Hugging Face API on __DATE__: the first 1,000 models by downloads and by trending score for each pipeline tag, and the complete model list of __NPUB__ publishers. A model published after that date, or by another publisher outside the top 1,000, is missing.</li>
+</ul>
+</details>
+</main>
+<script>
+const DATA=__DATA__;
+const MODE="__MODE__";
+const KINDS=MODE==="llm"?[["all","All"],["text","Text"],["text + image","Text + image"]]:[["all","All"]];
+const COLS=[["id","Model",0],...(MODE==="llm"?[["k","Role",0],["v","Variant",0]]:[]),["p","Total",1],["sz","Effective / active",1],["asrc","Source of the active size",0],["mt","Architecture",0],["hr","Herbert",1],["dl","Downloads (30 d)",1],["lk","Likes",1],["d","Created",0],["lic","License",0]];
+let kind="all",sortK="dl",sortDir=-1;
+const $=id=>document.getElementById(id);
+DATA.forEach(r=>{r.hr=(r.ms?4:0)+(r.h===2?2:r.h===1?1:0);});
+const fmtP=p=>p==null?"unknown":p>=1000?(p/1000).toFixed(2)+"B":p+"M";
+const fmtN=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?Math.round(n/1e3)+"k":String(n);
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function head(){$("head").innerHTML=COLS.map(([k,l,num])=>`<th class="${num?"num":""}" aria-sort="${k===sortK?(sortDir>0?"ascending":"descending"):"none"}" data-k="${k}"><button type="button">${l}</button></th>`).join("");
+ $("head").querySelectorAll("th").forEach(th=>th.querySelector("button").onclick=()=>{const k=th.dataset.k,num=COLS.find(c=>c[0]===k)[2];sortDir=(sortK===k)?-sortDir:(num?-1:1);sortK=k;head();render();});}
+function view(r){return r.pub&&!r.q&&r.v!=="other";}
+function stats(){const b=DATA.filter(view);
+ $("stats").innerHTML=(MODE==="llm"?[["Text",b.filter(r=>r.k==="text").length],["Text + image",b.filter(r=>r.k==="text + image").length]]:[["Models",b.length]])
+ .concat([["Mixture of experts or effective size",b.filter(r=>r.ak==="active"||r.ak==="effective").length],["Recognized by Herbert",b.filter(r=>r.h===2).length],["Measured by us",DATA.filter(r=>r.ms).length],["Open source",b.filter(r=>r.open).length]])
+ .map(([l,n])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")+`<div class="stat"><b>${DATA.length}</b><span>rows in all, filters off</span></div>`;}
+function chips(){$("kinds").innerHTML=KINDS.map(([k,l])=>`<button type="button" class="chip${k===kind?" on":""}" data-k="${k}">${l}</button>`).join("");
+ $("kinds").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{kind=b.dataset.k;chips();render();});}
+function cmp(a,b){let x=a[sortK],y=b[sortK];if(sortK==="sz"){x=a.act??Infinity;y=b.act??Infinity;}
+ if(x==null||x==="")return 1;if(y==null||y==="")return -1;
+ if(typeof x==="string")return x.localeCompare(y,undefined,{numeric:true,sensitivity:"base"})*sortDir;return (x>y?1:x<y?-1:0)*sortDir;}
+function herb(r){const t=[];if(r.h===2)t.push('<span class="tag h">recognized</span>');else if(r.h===1)t.push('<span class="tag">text part only</span>');else if(r.h===0)t.push('<span class="muted">no</span>');else t.push('<span class="muted">unknown</span>');
+ if(r.hn)t.push('<span class="muted">('+esc(r.hn)+')</span>');if(r.ms)t.push('<span class="tag m">measured</span>');return t.join("");}
+function render(){
+ const q=$("q").value.trim().toLowerCase(),pub=$("pub").checked,noq=$("noq").checked,std=$("std").checked,her=$("her").checked,mes=$("mes").checked,moe=$("moe").checked,opn=$("opn").checked,size=+$("size").value;
+ const rows=DATA.filter(r=>(kind==="all"||r.k===kind)&&(!pub||r.pub||r.ms)&&(!noq||!r.q)&&(!std||r.v!=="other")&&(!her||r.h===2)&&(!mes||r.ms)&&(!moe||r.ak==="active"||r.ak==="effective")&&(!opn||r.open)&&(!size||r.sz<=size)
+   &&(!q||(r.id+" "+r.mt+" "+r.lic+" "+r.base).toLowerCase().includes(q))).sort(cmp);
+ $("count").textContent=rows.length+" model"+(rows.length===1?"":"s")+" shown";
+ $("rows").innerHTML=rows.map(r=>`<tr>
+  <td><a href="https://huggingface.co/${esc(r.id)}" target="_blank" rel="noopener">${esc(r.id)}</a>${r.base?`<div class="muted small">from ${esc(r.base)}</div>`:""}</td>
+  ${MODE==="llm"?`<td>${esc(r.k)}</td><td class="muted">${esc(r.v)}</td>`:""}
+  <td class="num">${fmtP(r.p)}${r.over?`<div class="small">${esc(r.over)}</div>`:r.mg?'<div class="muted small">4B margin</div>':""}</td><td class="num">${fmtP(r.act)}<div class="muted small">${esc(r.ak==="active"?"MoE":r.ak)}</div></td>
+  <td class="w muted">${esc(r.asrc)}</td><td class="muted">${esc(r.mt||"unknown")}${r.mts?`<div class="small">from ${esc(r.mts)}</div>`:""}</td>
+  <td>${herb(r)}</td><td class="num">${fmtN(r.dl)}</td><td class="num">${fmtN(r.lk)}</td><td class="muted">${r.d}</td>
+  <td class="muted">${esc(r.lic||"none")}${r.open?' <span class="tag o">open source</span>':""}${r.q?' <span class="tag">quantized</span>':""}${r.tools?' <span class="tag">tools</span>':""}</td></tr>`).join("");
+}
+["q","pub","noq","std","her","mes","moe","opn","size"].forEach(id=>$(id).addEventListener("input",render));
+if(MODE!=="llm"){$("stdl").style.display="none";$("std").checked=false;}
+head();stats();chips();render();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+qwen+qwen : embedding qwen3-embedding-0.6b, reranker qwen3-reranker-0.6b, candidats 24
+index : 90 documents, 137 extraits, 90 extraits, 137 vectorisés en 22.5 s, notes []
+qwen+qwen	bm25	R@1 57 %	R@3 72 %	R@6 82 %	MRR 0.664	4 ms/question	(100 questions)
+qwen+qwen	dense	R@1 66 %	R@3 82 %	R@6 90 %	MRR 0.759	64 ms/question	(100 questions)
+qwen+qwen	rerank	R@1 66 %	R@3 84 %	R@6 95 %	MRR 0.775	5407 ms/question	(100 questions)

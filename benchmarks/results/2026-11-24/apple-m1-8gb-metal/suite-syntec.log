@@ -1,0 +1,19 @@
+06:27:05 qwen+colbert prêt
+qwen+colbert : embedding qwen3-embedding-0.6b, reranker lfm2.5-colbert-350m, candidats 24
+index : 90 documents, 137 extraits, 0 extraits, 0 vectorisés en 0.0 s, notes []
+qwen+colbert	bm25	R@1 57 %	R@3 72 %	R@6 82 %	MRR 0.664	12 ms/question	(100 questions)
+qwen+colbert	dense	R@1 64 %	R@3 80 %	R@6 90 %	MRR 0.741	108 ms/question	(100 questions)
+qwen+colbert	rerank	R@1 72 %	R@3 84 %	R@6 93 %	MRR 0.797	2004 ms/question	(100 questions)
+06:32:14 lfm+colbert prêt
+lfm+colbert : embedding lfm2.5-embedding-350m, reranker lfm2.5-colbert-350m, candidats 24
+index : 90 documents, 137 extraits, 90 extraits, 137 vectorisés en 14.2 s, notes []
+lfm+colbert	bm25	R@1 57 %	R@3 72 %	R@6 82 %	MRR 0.664	14 ms/question	(100 questions)
+lfm+colbert	dense	R@1 64 %	R@3 83 %	R@6 88 %	MRR 0.740	85 ms/question	(100 questions)
+lfm+colbert	rerank	R@1 71 %	R@3 84 %	R@6 94 %	MRR 0.792	2049 ms/question	(100 questions)
+06:37:11 lfm+qwen prêt
+lfm+qwen : embedding lfm2.5-embedding-350m, reranker qwen3-reranker-0.6b, candidats 24
+index : 90 documents, 137 extraits, 0 extraits, 0 vectorisés en 0.0 s, notes []
+lfm+qwen	bm25	R@1 57 %	R@3 72 %	R@6 82 %	MRR 0.664	14 ms/question	(100 questions)
+lfm+qwen	dense	R@1 64 %	R@3 83 %	R@6 88 %	MRR 0.740	92 ms/question	(100 questions)
+lfm+qwen	rerank	R@1 66 %	R@3 88 %	R@6 96 %	MRR 0.783	4757 ms/question	(100 questions)
+06:47:58 SUITE FIN

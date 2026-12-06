@@ -1,0 +1,30 @@
+== syntec-qwen : python3 memoire-synthese.py memoire.csv 09:35:42 09:47:55
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+7456	8000	gemma-4-e2b	3015	nan	6811	144/0
+10124	8001	qwen3-embedding-0.6b	1245	1245	798	120/24
+11704	8002	qwen3-reranker-0.6b	1245	1255	835	6/138
+pack (somme des herbert) : repos médiane 5501 Mo, pic 5515 Mo, sur 144 instants
+== syntec-gemma+bge : python3 memoire-synthese.py memoire.csv 09:48:12 09:54:28
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+7456	8000	gemma-4-e2b	3015	nan	6811	74/0
+8032	8001	embeddinggemma-2	283	283	548	72/2
+356	8002	bge-reranker-v2-m3	523	533	1746	2/72
+pack (somme des herbert) : repos médiane 3820 Mo, pic 3831 Mo, sur 74 instants
+== bsard-qwen : python3 memoire-synthese.py memoire.csv 09:54:36 10:35:44
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+7456	8000	gemma-4-e2b	3015	nan	6811	486/0
+14648	8001	qwen3-embedding-0.6b	1252	1252	836	296/190
+11000	8002	qwen3-reranker-0.6b	1243	1259	841	138/348
+pack (somme des herbert) : repos médiane 5498 Mo, pic 5526 Mo, sur 486 instants
+== bsard-gemma+bge : python3 memoire-synthese.py memoire.csv 10:35:52 10:57:08
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+7456	8000	gemma-4-e2b	3015	nan	6810	251/0
+3516	8001	embeddinggemma-2	297	297	607	195/56
+10108	8002	bge-reranker-v2-m3	523	539	1779	56/195
+pack (somme des herbert) : repos médiane 3822 Mo, pic 3851 Mo, sur 251 instants
+== repos-pack-qwen : python3 memoire-synthese.py memoire.csv 10:59:15 11:00:17
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+7456	8000	gemma-4-e2b	3015	nan	6426	13/0
+15536	8001	qwen3-embedding-0.6b	1237	nan	736	13/0
+2936	8002	qwen3-reranker-0.6b	1243	nan	742	13/0
+pack (somme des herbert) : repos médiane 5495 Mo, pic 5495 Mo, sur 13 instants

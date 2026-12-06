@@ -1,0 +1,42 @@
+== syntec-qwen+colbert : python3 memoire-synthese.py memoire-banc.csv 12:43:56 12:49:37
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1880	8900	lfm2.5-350m	1187	nan	418	67/0
+6256	8901	qwen3-embedding-0.6b	1244	1244	821	18/49
+6784	8902	lfm2.5-colbert-350m	316	332	855	6/61
+pack (somme des herbert) : repos médiane 2744 Mo, pic 2763 Mo, sur 67 instants
+== syntec-lfm+colbert : python3 memoire-synthese.py memoire-banc.csv 12:49:45 12:55:18
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1880	8900	lfm2.5-350m	1187	nan	418	65/0
+7216	8901	lfm2.5-embedding-350m	305	307	828	62/3
+6784	8902	lfm2.5-colbert-350m	327	334	856	3/62
+pack (somme des herbert) : repos médiane 1820 Mo, pic 1827 Mo, sur 65 instants
+== syntec-lfm+qwen : python3 memoire-synthese.py memoire-banc.csv 12:55:26 13:07:20
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1880	8900	lfm2.5-350m	1187	nan	414	141/0
+7216	8901	lfm2.5-embedding-350m	305	nan	827	141/0
+5524	8902	qwen3-reranker-0.6b	1243	1252	831	1/140
+pack (somme des herbert) : repos médiane 2736 Mo, pic 2744 Mo, sur 141 instants
+== bsard-qwen+colbert : python3 memoire-synthese.py memoire-banc.csv 13:07:38 13:32:23
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1880	8900	lfm2.5-350m	1187	nan	414	292/0
+15296	8901	qwen3-embedding-0.6b	1253	1253	864	63/229
+7940	8902	lfm2.5-colbert-350m	317	336	873	137/155
+pack (somme des herbert) : repos médiane 2743 Mo, pic 2776 Mo, sur 292 instants
+== bsard-lfm+colbert : python3 memoire-synthese.py memoire-banc.csv 13:32:31 13:53:28
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1880	8900	lfm2.5-350m	1187	nan	414	247/0
+9988	8901	lfm2.5-embedding-350m	316	316	861	161/86
+7940	8902	lfm2.5-colbert-350m	334	338	876	84/163
+pack (somme des herbert) : repos médiane 1827 Mo, pic 1841 Mo, sur 247 instants
+== bsard-lfm+qwen : python3 memoire-synthese.py memoire-banc.csv 13:53:36 14:25:05
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1880	8900	lfm2.5-350m	1187	nan	414	371/0
+9988	8901	lfm2.5-embedding-350m	316	316	861	370/1
+6124	8902	qwen3-reranker-0.6b	1246	1258	851	1/370
+pack (somme des herbert) : repos médiane 2749 Mo, pic 2761 Mo, sur 371 instants
+== repos-pack-lfm+qwen : python3 memoire-synthese.py memoire-banc.csv 14:25:10 14:26:34
+pid	port	modèle	privé repos (Mo, médiane)	privé pic actif (Mo)	working set max (Mo)	échantillons repos/actif
+1880	8900	lfm2.5-350m	1187	nan	414	17/0
+9988	8901	lfm2.5-embedding-350m	316	nan	861	17/0
+6124	8902	qwen3-reranker-0.6b	1258	nan	842	17/0
+pack (somme des herbert) : repos médiane 2761 Mo, pic 2761 Mo, sur 17 instants

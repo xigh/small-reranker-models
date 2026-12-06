@@ -1,0 +1,7 @@
+couple	mode	R@1	R@3	R@6	R@10	MRR@30	ms/question
+lfm+colbert-local	bm25	57 %	72 %	82 %	85 %	0.664	3
+lfm+colbert-local	dense	65 %	83 %	87 %	93 %	0.749	17
+lfm+colbert-local	rerank	69 %	83 %	94 %	97 %	0.776	2332
+
+notes du reranker (10 premiers) : AUC brute, AUC écart au premier, écart médian 1er-2e, médiane bon / autres
+lfm+colbert-local	lfm2.5-colbert-350m	AUC 0.633	AUC écart 0.836	écart 1-2 0.12	bon 27.62 / autres 27.28

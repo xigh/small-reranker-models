@@ -1,0 +1,14 @@
+[package]
+name = "rag-banc"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# mAIstrow (not public), commit c72037f80f1604cc2bbc8eee93aa93f2a0fac126 (23 November 2026), the version linked into the binary
+# measured on the Windows PCs. Put a copy of mAIstrow at that commit next to this folder (see benchmarks/README.md).
+pacman-harness = { path = "../mAIstrow" }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+
+[profile.release]
+debug = false

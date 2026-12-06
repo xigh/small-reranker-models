@@ -1,0 +1,34 @@
+10:49:38 lfm+colbert-syntec
+lfm+colbert	bm25	R@1 57 %	R@3 72 %	R@6 82 %	MRR 0.664	5 ms/question	(100 questions)
+lfm+colbert	dense	R@1 65 %	R@3 83 %	R@6 87 %	MRR 0.749	232 ms/question	(100 questions)
+lfm+colbert	rerank	R@1 69 %	R@3 83 %	R@6 94 %	MRR 0.776	2620 ms/question	(100 questions)
+11:08:35 lfm+colbert-bsard
+lfm+colbert	bm25	R@1 23 %	R@3 40 %	R@6 49 %	MRR 0.338	90 ms/question	(222 questions)
+lfm+colbert	dense	R@1 33 %	R@3 51 %	R@6 59 %	MRR 0.442	180 ms/question	(222 questions)
+lfm+colbert	rerank	R@1 33 %	R@3 51 %	R@6 61 %	MRR 0.448	2745 ms/question	(222 questions)
+11:20:21 lfm+qwen-syntec
+lfm+qwen	bm25	R@1 57 %	R@3 72 %	R@6 82 %	MRR 0.664	4 ms/question	(100 questions)
+lfm+qwen	dense	R@1 65 %	R@3 83 %	R@6 87 %	MRR 0.749	40 ms/question	(100 questions)
+lfm+qwen	rerank	R@1 66 %	R@3 85 %	R@6 96 %	MRR 0.777	5465 ms/question	(100 questions)
+11:47:42 lfm+qwen-bsard
+lfm+qwen	bm25	R@1 23 %	R@3 40 %	R@6 49 %	MRR 0.338	97 ms/question	(222 questions)
+lfm+qwen	dense	R@1 33 %	R@3 51 %	R@6 59 %	MRR 0.442	189 ms/question	(222 questions)
+lfm+qwen	rerank	R@1 31 %	R@3 52 %	R@6 62 %	MRR 0.436	6374 ms/question	(222 questions)
+11:57:25 qwen+qwen-syntec
+qwen+qwen	bm25	R@1 57 %	R@3 72 %	R@6 82 %	MRR 0.664	4 ms/question	(100 questions)
+qwen+qwen	dense	R@1 66 %	R@3 82 %	R@6 90 %	MRR 0.759	64 ms/question	(100 questions)
+qwen+qwen	rerank	R@1 66 %	R@3 84 %	R@6 95 %	MRR 0.775	5407 ms/question	(100 questions)
+12:30:23 qwen+qwen-bsard
+qwen+qwen	bm25	R@1 23 %	R@3 40 %	R@6 49 %	MRR 0.338	72 ms/question	(222 questions)
+qwen+qwen	dense	R@1 32 %	R@3 50 %	R@6 61 %	MRR 0.432	132 ms/question	(222 questions)
+qwen+qwen	rerank	R@1 30 %	R@3 52 %	R@6 61 %	MRR 0.433	5990 ms/question	(222 questions)
+12:42:17 qwen+colbert-syntec
+qwen+colbert	bm25	R@1 57 %	R@3 72 %	R@6 82 %	MRR 0.664	6 ms/question	(100 questions)
+qwen+colbert	dense	R@1 66 %	R@3 82 %	R@6 90 %	MRR 0.759	68 ms/question	(100 questions)
+qwen+colbert	rerank	R@1 69 %	R@3 83 %	R@6 94 %	MRR 0.776	2329 ms/question	(100 questions)
+12:56:26 qwen+colbert-bsard
+qwen+colbert	bm25	R@1 23 %	R@3 40 %	R@6 49 %	MRR 0.338	81 ms/question	(222 questions)
+qwen+colbert	dense	R@1 32 %	R@3 50 %	R@6 61 %	MRR 0.432	127 ms/question	(222 questions)
+qwen+colbert	rerank	R@1 34 %	R@3 50 %	R@6 64 %	MRR 0.455	2591 ms/question	(222 questions)
+./run.sh: line 22: kill: (6452) - No such process
+12:56:26 CPU FIN

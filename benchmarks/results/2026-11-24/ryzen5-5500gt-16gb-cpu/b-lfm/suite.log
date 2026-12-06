@@ -1,0 +1,16 @@
+﻿2026-11-24 12:43:48 SUITE DEBUT plan=syntec:qwen3-embedding-0.6b:lfm2.5-colbert-350m:qwen:qwen+colbert,syntec:lfm2.5-embedding-350m:lfm2.5-colbert-350m:lfm:lfm+colbert,syntec:lfm2.5-embedding-350m:qwen3-reranker-0.6b:lfm:lfm+qwen
+2026-11-24 12:43:56 syntec qwen+colbert prêt en 5 s
+2026-11-24 12:49:37 syntec qwen+colbert fin (code 0)
+2026-11-24 12:49:45 syntec lfm+colbert prêt en 5 s
+2026-11-24 12:55:18 syntec lfm+colbert fin (code 0)
+2026-11-24 12:55:26 syntec lfm+qwen prêt en 5 s
+2026-11-24 13:07:20 syntec lfm+qwen fin (code 0)
+2026-11-24 13:07:20 SUITE FIN
+2026-11-24 13:07:30 SUITE DEBUT plan=bsard:qwen3-embedding-0.6b:lfm2.5-colbert-350m:qwen:qwen+colbert,bsard:lfm2.5-embedding-350m:lfm2.5-colbert-350m:lfm:lfm+colbert,bsard:lfm2.5-embedding-350m:qwen3-reranker-0.6b:lfm:lfm+qwen
+2026-11-24 13:07:38 bsard qwen+colbert prêt en 5 s
+2026-11-24 13:32:23 bsard qwen+colbert fin (code 0)
+2026-11-24 13:32:31 bsard lfm+colbert prêt en 5 s
+2026-11-24 13:53:28 bsard lfm+colbert fin (code 0)
+2026-11-24 13:53:36 bsard lfm+qwen prêt en 5 s
+2026-11-24 14:25:05 bsard lfm+qwen fin (code 0)
+2026-11-24 14:25:05 SUITE FIN

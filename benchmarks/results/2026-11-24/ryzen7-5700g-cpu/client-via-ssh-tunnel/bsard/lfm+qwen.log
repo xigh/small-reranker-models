@@ -1,0 +1,5 @@
+lfm+qwen : embedding lfm2.5-embedding-350m, reranker qwen3-reranker-0.6b, candidats 24
+index : 127 documents, 3656 extraits, 0 extraits, 0 vectorisés en 0.0 s, notes []
+lfm+qwen	bm25	R@1 23 %	R@3 40 %	R@6 49 %	MRR 0.338	97 ms/question	(222 questions)
+lfm+qwen	dense	R@1 33 %	R@3 51 %	R@6 59 %	MRR 0.442	189 ms/question	(222 questions)
+lfm+qwen	rerank	R@1 31 %	R@3 52 %	R@6 62 %	MRR 0.436	6374 ms/question	(222 questions)

@@ -1,0 +1,5 @@
+# BSARD subset
+
+`corpus.json` and `questions.json` are derived from BSARD, the Belgian Statutory Article Retrieval Dataset: [maastrichtlawtech/bsard](https://huggingface.co/datasets/maastrichtlawtech/bsard) (see its dataset card for the authors and the paper to cite). License: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). These two files are shared under the same license, for non-commercial use.
+
+Changes: the 222 test questions, each with the list of its reference articles (`gold`); 127 codes and 2,561 articles of the corpus, grouped by code (one `.docx` key per code, one passage per article, `section` = the article reference). The subset contains every one of the 1,061 reference articles of the test questions. The script that chose the subset was not kept: these are the files as measured, SHA-256 `36ec61888ed0b6193d7e06251f54b8f39d01c38e105c8d35b22f0134c4173dc1` (`corpus.json`) and `d79138a5777ff0e85d74233f2714b7b3dc63f7a7eb860cf36cc37c8c404fb42c` (`questions.json`).
